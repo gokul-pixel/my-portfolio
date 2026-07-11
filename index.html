@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gokulananth | AI & Cybersecurity Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #131a2c;
+            --accent-cyan: #00f2fe;
+            --accent-purple: #9d4edd;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 80% 20%, rgba(0, 242, 254, 0.05), transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(157, 78, 221, 0.05), transparent 40%);
+        }
+
+        header {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                margin: 2rem auto;
+            }
+
+            .profile-container {
+                justify-self: center;
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text .title-glow {
+            display: block;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Exclusive Cyber Profile Frame */
+        .profile-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            justify-self: end;
+        }
+
+        .profile-glow {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 24px;
+            z-index: 1;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+            animation: pulse 4s infinite alternate;
+        }
+
+        .profile-pic {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: calc(100% - 4px);
+            height: calc(100% - 4px);
+            background: var(--card-bg);
+            border-radius: 22px;
+            z-index: 2;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+            transition: all 0.3s ease;
+        }
+
+        .profile-pic img:hover {
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        .profile-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1), rgba(157, 78, 221, 0.1));
+            color: var(--accent-cyan);
+            font-size: 5rem;
+            font-weight: 800;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 22px;
+        }
+
+        /* Tech Badges */
+        .badge-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .badge {
+            font-family: monospace;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(1.02);
+                opacity: 1;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation Header Styling */
+        header nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        header nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-family: monospace;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        header nav a:hover {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        /* General Section Containers */
+        section.container {
+            max-width: 1200px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(to right, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 8px rgba(0, 242, 254, 0.8);
+        }
+
+        /* Education Timeline Styling */
+        .timeline {
+            position: relative;
+            border-left: 2px solid rgba(0, 242, 254, 0.1);
+            padding-left: 2.5rem;
+            margin-left: 1rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-2.5rem - 6px);
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-cyan);
+            box-shadow: 0 0 8px var(--accent-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--accent-cyan);
+            transform: scale(1.3);
+        }
+
+        .timeline-date {
+            font-family: monospace;
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .timeline-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: var(--text-main);
+        }
+
+        .timeline-institution {
+            font-family: monospace;
+            color: var(--accent-purple);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .timeline-description {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 0.98rem;
+        }
+
+        /* Projects Grid Styling */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 18px;
+            padding: 2.2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 242, 254, 0.01), rgba(157, 78, 221, 0.01), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 242, 254, 0.2);
+            box-shadow: 0 12px 30px rgba(0, 242, 254, 0.05);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+            background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0.7));
+            -webkit-background-clip: text;
+        }
+
+        .project-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .project-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .project-skill {
+            font-family: monospace;
+            font-size: 0.78rem;
+            padding: 0.3rem 0.7rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-skill {
+            border-color: rgba(0, 242, 254, 0.18);
+            color: var(--accent-cyan);
+            background: rgba(0, 242, 254, 0.02);
+        }
+
+        /* About Details Styling */
+        .about-details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3.5rem;
+            align-items: start;
+        }
+
+        .about-col-title {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-family: monospace;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        .about-col-title.purple {
+            color: var(--accent-purple);
+            text-shadow: 0 0 10px rgba(157, 78, 221, 0.2);
+        }
+
+        .about-text {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .about-skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .about-skill-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            padding: 1.5rem;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .about-skill-card:hover {
+            border-color: rgba(0, 242, 254, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.02);
+        }
+
+        .about-skill-card h4 {
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            font-size: 0.98rem;
+            font-weight: 600;
+        }
+
+        .about-skill-card p {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            header nav {
+                gap: 1.5rem;
+            }
+
+            .timeline {
+                margin-left: 0.5rem;
+                padding-left: 1.5rem;
+            }
+
+            .timeline-item::before {
+                left: calc(-1.5rem - 6px);
+            }
+
+            section.container {
+                margin: 4rem auto;
+            }
+
+            .about-details-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .about-skills-list {
+                gap: 1rem;
+            }
+        }
+
+        /* Certifications Styling */
+        .certs-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 18px;
+            padding: 2.2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 250px;
+        }
+
+        .cert-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 242, 254, 0.01), rgba(157, 78, 221, 0.01), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 242, 254, 0.2);
+            box-shadow: 0 12px 30px rgba(0, 242, 254, 0.05);
+        }
+
+        .cert-card:hover::before {
+            opacity: 1;
+        }
+
+        .cert-org {
+            font-family: monospace;
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .cert-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+            background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0.7));
+            -webkit-background-clip: text;
+        }
+
+        .cert-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-purple);
+            text-decoration: none;
+            font-family: monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover .cert-link {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+        }
+
+        .cert-btn {
+            font-family: monospace;
+            padding: 0.6rem 1.2rem;
+            background: rgba(0, 242, 254, 0.03);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 8px;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.05);
+        }
+
+        .cert-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            border-color: var(--accent-cyan);
+        }
+
+        /* Cool Sky Theme Overrides */
+        :root {
+            --bg-color: #f0f9ff;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --accent-cyan: #0284c7;
+            --accent-purple: #7c3aed;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+        }
+
+        body {
+            background-image: radial-gradient(circle at 80% 20%, rgba(2, 132, 199, 0.08), transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.08), transparent 50%);
+        }
+
+        header nav a:hover,
+        .logo {
+            text-shadow: 0 0 10px rgba(2, 132, 199, 0.15);
+        }
+
+        .hero-text h1,
+        .section-title,
+        .project-title,
+        .cert-title {
+            background: linear-gradient(to right, var(--text-main), var(--text-muted));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-glow {
+            box-shadow: 0 10px 40px rgba(2, 132, 199, 0.15);
+        }
+
+        .profile-pic {
+            background: #fff;
+        }
+
+        .profile-fallback {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.05), rgba(124, 58, 237, 0.05));
+            border-color: rgba(2, 132, 199, 0.15);
+            text-shadow: 0 0 10px rgba(2, 132, 199, 0.2);
+        }
+
+        .badge {
+            background: rgba(2, 132, 199, 0.04);
+            border: 1px solid rgba(2, 132, 199, 0.12);
+        }
+
+        .section-title::after {
+            box-shadow: 0 0 8px rgba(2, 132, 199, 0.2);
+        }
+
+        .timeline {
+            border-left-color: rgba(2, 132, 199, 0.15);
+        }
+
+        .timeline-item::before {
+            box-shadow: 0 0 8px rgba(2, 132, 199, 0.2);
+        }
+
+        .project-card,
+        .cert-card,
+        .about-skill-card {
+            border: 1px solid rgba(2, 132, 199, 0.08);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+            backdrop-filter: blur(12px);
+        }
+
+        .project-card:hover,
+        .cert-card:hover {
+            border-color: rgba(2, 132, 199, 0.3);
+            box-shadow: 0 20px 25px -5px rgba(2, 132, 199, 0.08), 0 8px 10px -6px rgba(2, 132, 199, 0.08);
+        }
+
+        .project-skill {
+            background: rgba(2, 132, 199, 0.05);
+            border: 1px solid rgba(2, 132, 199, 0.12);
+        }
+
+        .project-card:hover .project-skill {
+            border-color: rgba(2, 132, 199, 0.25);
+            background: rgba(2, 132, 199, 0.08);
+        }
+
+        .cert-btn {
+            background: rgba(2, 132, 199, 0.05);
+            border-color: rgba(2, 132, 199, 0.2);
+        }
+
+        .cert-btn:hover {
+            background: var(--accent-cyan);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(2, 132, 199, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">GOKULANANTH.SYS</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#projects">Projects</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="hero-text">
+            <h1
+                style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 0.8rem; font-weight: 800; background: linear-gradient(to right, var(--text-main), var(--text-muted)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                GOKULANANTH T</h1>
+
+            <div
+                style="font-family: monospace; font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem; color: var(--text-muted);">
+                <div><span style="color: var(--accent-cyan);">● Age:</span> 22 Years Old</div>
+                <div><span style="color: var(--accent-purple);">● Location:</span> Salem, Tamil Nadu, India</div>
+                <div><span style="color: var(--accent-cyan);">● Enrollment:</span> M.Sc. Computer Science (Periyar
+                    University)</div>
+                <div><span style="color: var(--accent-purple);">● Specialization:</span> AI Systems & Cybersecurity
+                </div>
+            </div>
+
+            <p>M.Sc. Computer Science student specializing in building resilient, AI-driven architectures and defending
+                digital infrastructures against emerging threats.</p>
+        </div>
+
+        <div class="profile-container">
+            <div class="profile-glow"></div>
+            <div class="profile-pic">
+                <!-- Replace 'profile.png' with your actual image file name -->
+                <img src="profile.png" alt="Gokulananth Profile"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="profile-fallback" style="display: none;">G</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Details Section -->
+    <section class="container" id="about-details" style="margin-top: 0;">
+        <div class="about-details-grid">
+            <div>
+                <h2 class="about-col-title">[ Mission Statement ]</h2>
+                <p class="about-text">
+                    I operate at the intersection of machine learning systems and digital defense. My commitment is to
+                    engineer architectures that are both computationally intelligent and structurally secure against
+                    modern vulnerability vectors.
+                </p>
+                <p class="about-text">
+                    By combining empirical software design with practical threat mitigation, my development process
+                    prioritizes resilience, performance, and clean interactive user experiences.
+                </p>
+            </div>
+            <div>
+                <h2 class="about-col-title purple">[ Core Focus Areas ]</h2>
+                <div class="about-skills-list">
+                    <div class="about-skill-card">
+                        <h4>AI Systems</h4>
+                        <p>Constructing model workflows, retrieval pipelines, and responsive contexts.</p>
+                    </div>
+                    <div class="about-skill-card">
+                        <h4>Cyber Security</h4>
+                        <p>Hardening endpoints, managing access controls, and code audit strategies.</p>
+                    </div>
+                    <div class="about-skill-card">
+                        <h4>Full Stack Development</h4>
+                        <p>Designing modern dashboards and modular real-time APIs.</p>
+                    </div>
+                    <div class="about-skill-card">
+                        <h4>Data Analysis</h4>
+                        <p>Processing complex datasets and translating metrics into insights.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="container" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2024 - Present</div>
+                <h3 class="timeline-title">Master of Science in Computer Science</h3>
+                <div class="timeline-institution">Periyar University, Salem</div>
+                <p class="timeline-description">Specializing in AI Systems and Cybersecurity frameworks. Actively
+                    training in building secure protocols, designing intelligent models, and understanding robust
+                    threat-containment processes.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2021 - 2024</div>
+                <h3 class="timeline-title">Bachelor of Science in Computer Science</h3>
+                <div class="timeline-institution">A.G. College, Tirupur</div>
+                <p class="timeline-description">Laid the groundwork for advanced computing by studying standard
+                    algorithms, object-oriented systems, data engineering, and network architectures.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="container" id="certifications">
+        <div class="certs-container">
+            <h2 class="section-title" style="margin-bottom: 0;">Certifications</h2>
+            <a href="certifications.pdf" target="_blank" class="cert-btn">● VIEW ALL CREDENTIALS (PDF)</a>
+        </div>
+        <div class="certs-grid">
+            <!-- Cert 1 -->
+            <div class="cert-card">
+                <div>
+                    <div class="cert-org">Cognifyz IT Solutions</div>
+                    <h3 class="cert-title">Data Analysis Intern</h3>
+                    <div class="cert-date">Jun 2026 - Jul 2026</div>
+                    <p class="cert-description">Completed industry-level data analytics internship task objectives,
+                        exhibiting capability in structural data modeling, visualization, and validation.</p>
+                </div>
+                <a href="COGNIFYZ.pdf" target="_blank" class="cert-link">View Certificate &gt;&gt;</a>
+            </div>
+            <!-- Cert 2 -->
+            <div class="cert-card">
+                <div>
+                    <div class="cert-org">NPTEL / Periyar University</div>
+                    <h3 class="cert-title">Data Analytics with Python</h3>
+                    <div class="cert-date">Jan 2026 - Apr 2026 (12 Weeks)</div>
+                    <p class="cert-description">Successfully completed academic credit course recommendations covering
+                        Python libraries, data cleanup algorithms, and analytical modeling.</p>
+                </div>
+                <a href="NOTEL CERTIFICATION.pdf" target="_blank" class="cert-link">View Certificate &gt;&gt;</a>
+            </div>
+            <!-- Cert 3 -->
+            <div class="cert-card">
+                <div>
+                    <div class="cert-org">MSME & ISO Certified</div>
+                    <h3 class="cert-title">Fullstack Developer Training</h3>
+                    <div class="cert-date">Jun 2026 - Jul 2026 (15 Days)</div>
+                    <p class="cert-description">Finished intensive training and internship program focusing on deploying
+                        fullstack structures, server routing, and database integrations.</p>
+                </div>
+                <a href="gokulananth_fullstack.pdf" target="_blank" class="cert-link">View Certificate &gt;&gt;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="container" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div>
+                    <h3 class="project-title">Vetri FinServ</h3>
+                    <p class="project-description">A microfinance engine containing extensive borrower registration,
+                        role-based workflows, detailed agreement preparation models, and admin portals to monitor loan
+                        applications.</p>
+                </div>
+                <div class="project-skills">
+                    <span class="project-skill">Python / Django</span>
+                    <span class="project-skill">Database Normalization</span>
+                    <span class="project-skill">Access Control</span>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div>
+                    <h3 class="project-title">Bruh Assistant Pro</h3>
+                    <p class="project-description">A smart study assistant featuring real-time document indexing,
+                        dynamic flashcard generation, contextual AI prompts, and TTS voice generation to deliver
+                        optimized interactive workflows.</p>
+                </div>
+                <div class="project-skills">
+                    <span class="project-skill">AI Orchestration</span>
+                    <span class="project-skill">RAG (Vector Store)</span>
+                    <span class="project-skill">ElevenLabs Voice API</span>
+                </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div>
+                    <h3 class="project-title">Super Market Sales G</h3>
+                    <p class="project-description">A dynamic analytical sales intelligence dashboard built using BigMart
+                        Kaggle datasets. Incorporates responsive charts, interactive analytics, and a contextual
+                        greeting AI chatbot helper.</p>
+                </div>
+                <div class="project-skills">
+                    <span class="project-skill">Data Visualization</span>
+                    <span class="project-skill">Flask Webserver</span>
+                    <span class="project-skill">Analytics Dashboard</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="text-align: center; padding: 4rem 0 3rem 0; color: var(--text-muted); font-size: 0.85rem; font-family: monospace; border-top: 1px solid rgba(255, 255, 255, 0.02); max-width: 1200px; margin: 4rem auto 0 auto; letter-spacing: 0.05em;">
+        GOKULANANTH.SYS &copy; 2026. All digital elements secured.
+    </footer>
+
+</body>
+
+</html>
